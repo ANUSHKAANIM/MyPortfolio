@@ -3,60 +3,67 @@
 import { motion } from "framer-motion"
 
 export default function Hero() {
+  return (
+    <section className="relative w-full h-screen flex items-center justify-center overflow-hidden">
+      
+      {/* Animated Gradient Background */}
+      <div className="absolute inset-0 bg-[length:400%_400%] animate-gradient bg-gradient-to-r from-oceanBlue via-seaFoam to-indigo-500" />
+      {/* Overlay for better contrast */}
+      <div className="absolute inset-0 bg-black/40"></div>
 
-return(
+      {/* Content Container */}
+      <div className="relative z-10 text-center px-6 max-w-3xl">
+        <motion.h1
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="text-5xl lg:text-7xl font-extrabold text-white tracking-tight"
+        >
+          Hi, I'm <span className="bg-clip-text text-transparent bg-gradient-to-r from-pink-300 to-purple-300">Anushka Nim</span>
+        </motion.h1>
 
-<section className="text-center mt-32 px-6">
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5, duration: 1 }}
+          className="mt-4 text-xl text-gray-200"
+        >
+          Second Year Undergraduate, BS Chemistry — IIT Kanpur
+        </motion.p>
 
-<motion.h1
-initial={{opacity:0,y:40}}
-animate={{opacity:1,y:0}}
-transition={{duration:0.7}}
-className="text-6xl font-bold">
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.8, duration: 1 }}
+          className="mt-6 text-gray-200"
+        >
+          I build intelligent systems combining <br />
+          software engineering, machine learning, <br />
+          and data science. <br />
+          Currently exploring scalable AI systems and impactful applications. <br />
+          Open to <strong className="text-white">SDE, AI & ML opportunities</strong>.
+        </motion.p>
 
-Hi, I'm  
-<span className="gradient-text"> Anushka Nim</span>
+        <motion.a
+          href="https://github.com/ANUSHKAANIM"
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 1.2 }}
+          className="inline-block mt-8 px-8 py-3 bg-white text-indigo-700 font-semibold rounded-xl shadow-lg hover:scale-105 transition-transform"
+        >
+          View My Work
+        </motion.a>
+      </div>
 
-</motion.h1>
-
-<p className="mt-6 text-xl text-gray-400">
-
-Second Year Undergraduate  
-BS Chemistry — IIT Kanpur
-
-</p>
-
-<p className="mt-8 max-w-2xl mx-auto text-gray-300">
-
-I build intelligent systems combining  
-software engineering, machine learning  
-and data science.
-
-Currently exploring scalable AI systems  
-and impactful applications.
-
-Open to **SDE, AI and ML opportunities**.
-
-</p>
-
-<motion.div
-initial={{opacity:0}}
-animate={{opacity:1}}
-transition={{delay:1}}
-className="mt-10">
-
-<a
-href="https://github.com/ANUSHKAANIM"
-className="px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg">
-
-View My Work
-
-</a>
-
-</motion.div>
-
-</section>
-
-)
-
+      {/* Your Image (rounded, dynamic shadow) */}
+      <motion.img
+        src="/your-photo.jpg"
+        alt="Anushka Nim"
+        className="absolute right-8 bottom-8 w-40 h-40 lg:w-56 lg:h-56 rounded-full border-4 border-white shadow-2xl object-cover"
+        initial={{ opacity: 0, scale: 0.8 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: 1 }}
+      />
+    </section>
+  )
 }

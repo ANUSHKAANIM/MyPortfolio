@@ -15,10 +15,18 @@ border-radius:20px;
 box-shadow:0 20px 40px rgba(0,0,0,0.4);
 }
 
-.gradient-text{
-background:linear-gradient(90deg,#38bdf8,#818cf8,#c084fc);
-background-clip:text;
--webkit-background-clip:text;
-color:transparent;
--webkit-text-fill-color:transparent;
+.gradient-text {
+  background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.perspective {
+  perspective: 1000px;
 }

@@ -1,61 +1,183 @@
+"use client";
+
+import { useState, useEffect, useRef } from "react";
+import { motion } from "framer-motion";
+import { SiReact, SiTailwindcss, SiPython } from "react-icons/si"; // example tech icons
+import { JSX } from "react";
+
 type Project = {
-title:string
-desc:string
-}
+  title: string;
+  desc: string;
+  tech: JSX.Element[];
+  gradient: string;
+};
 
-export default function Projects(){
+export default function Projects() {
+  const projects: Project[] = [
+    {
+      title: "PulseSort",
+      desc: "Sorting algorithm visualizer with benchmarking",
+      gradient: "bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500",
+      tech: [<SiReact key="react" />, <SiTailwindcss key="tailwind" />],
+    },
+    {
+      title: "AI Data Analyzer",
+      desc: "Machine learning pipeline for financial data",
+      gradient: "bg-gradient-to-r from-green-400 via-teal-500 to-cyan-500",
+      tech: [<SiPython key="python" />],
+    },
+    {
+      title: "AI Study Assistant",
+      desc: "LLM powered knowledge assistant",
+      gradient: "bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500",
+      tech: [<SiReact key="react2" />, <SiPython key="python2" />],
+    },
+  ];
 
-const projects:Project[]=[
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const [ripples, setRipples] = useState<{ x: number; y: number; id: number }[]>([]);
+  const rippleCount = useRef(0);
 
-{
-title:"PulseSort",
-desc:"Sorting algorithm visualizer with benchmarking"
-},
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+    const rect = (e.currentTarget as HTMLDivElement).getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 15;
+    const y = ((e.clientY - rect.top) / rect.height - 0.5) * 15;
+    setMousePos({ x, y });
+  };
 
-{
-title:"AI Data Analyzer",
-desc:"Machine learning pipeline for financial data"
-},
+  const handleMouseLeave = () => setMousePos({ x: 0, y: 0 });
 
-{
-title:"AI Study Assistant",
-desc:"LLM powered knowledge assistant"
-}
+  const handleClick = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+    const rect = (e.currentTarget as HTMLDivElement).getBoundingClientRect();
+    rippleCount.current += 1;
+    setRipples((prev) => [
+      ...prev,
+      { x: e.clientX - rect.left, y: e.clientY - rect.top, id: rippleCount.current },
+    ]);
+  };
 
-]
+  const ParticleCanvas = () => {
+    const canvasRef = useRef<HTMLCanvasElement>(null);
+    const [particles, setParticles] = useState<
+      { x: number; y: number; radius: number; vx: number; vy: number; alpha: number }[]
+    >([]);
 
-return(
+    useEffect(() => {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
 
-<section id="projects" className="mt-40 px-10">
+      // init particles
+      const arr = Array.from({ length: 30 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: Math.random() * 4 + 2,
+        vx: (Math.random() - 0.5) * 0.5,
+        vy: (Math.random() - 0.5) * 0.5,
+        alpha: Math.random() * 0.5 + 0.3,
+      }));
+      setParticles(arr);
 
-<h2 className="text-3xl mb-10 gradient-text">
-Projects
-</h2>
+      const animate = () => {
+        if (!ctx || !canvas) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        arr.forEach((p) => {
+          // move away from center cursor
+          const dx = p.x - canvas.width / 2;
+          const dy = p.y - canvas.height / 2;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          const force = Math.min(20 / dist, 1);
 
-<div className="grid md:grid-cols-3 gap-8">
+          p.x += p.vx + force * (dx / dist);
+          p.y += p.vy + force * (dy / dist);
 
-{projects.map((p,i)=>(
+          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
 
-<div
-key={i}
-className="glass p-6 hover:scale-105 transition">
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255,255,255,${p.alpha})`;
+          ctx.fill();
+        });
 
-<h3 className="text-xl font-semibold">
-{p.title}
-</h3>
+        requestAnimationFrame(animate);
+      };
+      animate();
+    }, []);
 
-<p className="text-gray-400 mt-3">
-{p.desc}
-</p>
+    return <canvas ref={canvasRef} width={300} height={200} className="absolute inset-0 pointer-events-none rounded-3xl" />;
+  };
 
-</div>
+  return (
+    <section id="projects" className="mt-40 px-6">
+      <h2 className="text-4xl mb-12 gradient-text text-center font-bold">Projects</h2>
 
-))}
+      <div className="grid md:grid-cols-3 gap-10">
+        {projects.map((p, i) => (
+          <motion.div
+            key={i}
+            className={`relative rounded-3xl shadow-2xl cursor-pointer overflow-hidden p-6 ${p.gradient}`}
+            style={{ transform: `rotateY(${mousePos.x}deg) rotateX(${-mousePos.y}deg)` }}
+            onMouseMove={handleMouseMove}
+            onMouseLeave={handleMouseLeave}
+            onClick={handleClick}
+            whileHover={{ scale: 1.08 }}
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: i * 0.2, type: "spring", stiffness: 120 }}
+          >
+            {/* Particle Canvas */}
+            <ParticleCanvas />
 
-</div>
+            {/* Ripple Effects */}
+            {ripples.map((r) => (
+              <span
+                key={r.id}
+                style={{ left: r.x, top: r.y }}
+                className="absolute w-6 h-6 bg-white/30 rounded-full animate-ripple pointer-events-none"
+              />
+            ))}
 
-</section>
+            {/* Overlay */}
+            <div className="absolute inset-0 bg-black/25 rounded-3xl pointer-events-none"></div>
 
-)
+            {/* Content */}
+            <div className="relative z-10 text-white">
+              <h3 className="text-xl font-bold mb-2">{p.title}</h3>
+              <p className="text-gray-200 mb-4">{p.desc}</p>
+              <div className="flex space-x-2 text-xl">{p.tech.map((icon) => icon)}</div>
+            </div>
 
+            {/* Flip card effect on hover */}
+            <motion.div
+              className="absolute inset-0 bg-black/40 rounded-3xl backface-hidden"
+              initial={{ rotateY: 180 }}
+              whileHover={{ rotateY: 0 }}
+              transition={{ duration: 0.6 }}
+            />
+          </motion.div>
+        ))}
+      </div>
+
+      <style jsx>{`
+        @keyframes ripple {
+          0% {
+            transform: scale(0);
+            opacity: 0.7;
+          }
+          100% {
+            transform: scale(4);
+            opacity: 0;
+          }
+        }
+        .animate-ripple {
+          animation: ripple 0.6s ease-out forwards;
+        }
+        .backface-hidden {
+          backface-visibility: hidden;
+        }
+      `}</style>
+    </section>
+  );
 }
