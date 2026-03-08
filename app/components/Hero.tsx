@@ -57,13 +57,13 @@ export default function Hero() {
 
       {/* Your Image (rounded, dynamic shadow) */}
       <motion.img
-        src="/your-photo.jpg"
-        alt="Anushka Nim"
-        className="absolute right-8 bottom-8 w-40 h-40 lg:w-56 lg:h-56 rounded-full border-4 border-white shadow-2xl object-cover"
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 1 }}
-      />
+  src="/clear_code.gif"   // NOT /public/clear_code.gif
+  alt="Anushka Nim"
+  className="absolute right-8 bottom-8 w-40 h-40 lg:w-56 lg:h-56 rounded-full border-4 border-white shadow-2xl object-cover"
+  initial={{ opacity: 0, scale: 0.8 }}
+  animate={{ opacity: 1, scale: 1 }}
+  transition={{ delay: 1 }}
+/>
     </section>
   )
 }
