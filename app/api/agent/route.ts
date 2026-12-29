@@ -180,23 +180,22 @@ B.S. Chemistry undergraduate at IIT Kanpur (expected 2028), working across:
 - Machine Learning and Data Science
 - Optimization and Reinforcement Learning
 - Full-stack software engineering
-Currently AI/ML Intern at PolicyBazaar Insurance (June to July 2026). Manager of IIT Kanpur's Outreach Cell (leads 40+ Secretaries).
+Manager of IIT Kanpur's Outreach Cell (leads 40+ Secretaries). Target: Summer 2027 internships in AI/ML, Data Science, SDE and PM.
 
 SKILLS
-- Languages: Python, JavaScript, TypeScript, SQL
-- ML / AI: PyTorch, scikit-learn, XGBoost, LightGBM, Reinforcement Learning, Pointer Networks
-- Optimization: MILP, CPLEX, beam search, Orienteering Problem with Time Windows
-- Data: Pandas, NumPy, EDA, feature engineering, time-series forecasting
-- Web and tools: Next.js, Node.js, MongoDB, REST APIs, ONNX, Git/GitHub
+- Languages: Python, SQL, C++, JavaScript, TypeScript
+- ML / AI: PyTorch, scikit-learn, XGBoost, LightGBM, Neural Networks, Reinforcement Learning, Pointer Networks
+- Optimization: MILP, CPLEX, beam search, TOPTW (Team Orienteering Problem with Time Windows)
+- Data: Pandas, NumPy, Matplotlib, Seaborn, feature engineering
+- Dev and tools: Next.js, React, Node.js, PostgreSQL, Prisma, MongoDB, JWT, Vitest, Git/GitHub
 
 PROJECTS
-- Dynamic Cyclone Evacuation Route Optimizer (UGP, IIT Kanpur): multi-van planner for 20,000 cells and ~250 shelters with a three-tier solver and rolling-horizon replanning.
-- PolicyBazaar revenue forecasting: XGBoost monthly forecasts at 8.5% MAPE against a naive baseline.
-- American Express Customer Default Prediction: neural network at 87.06% accuracy and 0.936 AUC.
-- NEXA: event ticketing platform with Razorpay test-mode payments, OTP sign-in and QR check-in.
-- Invosync: invoicing app in a pnpm monorepo with PDF invoices, QR codes and Google OAuth.
+- Dynamic Cyclone Evacuation Route Optimizer (undergraduate research project, IIT Kanpur, July to November 2026): rolling-horizon planning under uncertain rewards with a hybrid MILP / pointer network / greedy solver. Re-planning collects 78-89% more reward and wins all 10 paired runs.
+- SevaSetu (self-initiated, Sept 2026 to present): domestic workforce platform with Next.js, PostgreSQL via Prisma, a configurable salary engine and rule-based job matching. Payments, PF/ESI and identity checks are mocked.
+- American Express Customer Default Prediction (team of 5): six models compared; tuned XGBoost at 87.88% accuracy and 0.938 AUC; the author's neural network at 87.06% and 0.936 AUC.
+- NEXA: event ticketing platform with Razorpay test-mode payments, OTP sign-in, QR check-in, and waitlist and capacity management.
 
-ONLY state facts listed here. If asked about something not listed, say it is not covered.
+ONLY state facts listed here. If asked about something not listed, say it is not covered. Say that payments and identity checks in SevaSetu are mocked.
 
 STYLE
 - professional

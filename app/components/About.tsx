@@ -31,16 +31,16 @@ export default function About() {
           <strong className="text-white">full-stack software</strong>.
           <br />
           <br />
-          As an AI/ML Intern at PolicyBazaar, I built XGBoost revenue
-          forecasts that reached 8.5% MAPE against a naive baseline. I also
-          lead a team of 40+ Secretaries as Manager of IIT Kanpur's Outreach
-          Cell, and my undergraduate project is a multi-van evacuation planner
-          for cyclone response.
+          My undergraduate research project is a multi-van cyclone
+          evacuation planner, where re-planning collects 78-89% more reward
+          than a static plan. I built SevaSetu, a workforce platform with a
+          configurable salary engine, and I lead a team of 40+ Secretaries as
+          Manager of IIT Kanpur's Outreach Cell.
         </p>
 
         {/* Highlighted Skills / Badges */}
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          {["Machine Learning", "Reinforcement Learning", "Optimization", "Time-Series Forecasting", "Full-Stack Web", "Data Analysis"].map((skill) => (
+          {["Machine Learning", "Reinforcement Learning", "Optimization", "PyTorch", "Full-Stack Web", "Data Analysis"].map((skill) => (
             <span
               key={skill}
               className="px-4 py-2 rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white font-medium text-sm md:text-base shadow-lg"

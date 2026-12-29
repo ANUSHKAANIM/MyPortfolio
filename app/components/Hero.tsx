@@ -28,7 +28,7 @@ export default function Hero() {
           transition={{ delay: 0.5, duration: 1 }}
           className="mt-4 text-xl text-gray-200"
         >
-          B.S. Chemistry, IIT Kanpur · AI/ML Intern at PolicyBazaar
+          B.S. Chemistry, IIT Kanpur · Building AI and full-stack systems
         </motion.p>
 
         <motion.p
@@ -39,8 +39,8 @@ export default function Hero() {
         >
           I build data-driven systems that combine <br />
           machine learning, optimization and full-stack engineering. <br />
-          Currently working on a cyclone evacuation planner for IIT Kanpur's UGP. <br />
-          Open to <strong className="text-white">SDE, AI & ML, and Data Science roles</strong>.
+          My latest work includes a cyclone evacuation planner and SevaSetu, a workforce platform. <br />
+          Open to <strong className="text-white">AI/ML, Data Science, SDE and PM roles</strong>.
         </motion.p>
 
         <motion.a
