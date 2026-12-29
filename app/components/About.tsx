@@ -23,22 +23,24 @@ export default function About() {
 
         {/* Content Paragraph */}
         <p className="text-gray-300 leading-relaxed text-lg md:text-xl text-justify">
-          I am a second-year undergraduate at{" "}
-          <strong className="text-white">IIT Kanpur</strong> pursuing a BS in
-          Chemistry. Alongside my academic journey, I actively develop projects
-          in <strong className="text-white">software engineering</strong>,{" "}
-          <strong className="text-white">machine learning</strong>, and{" "}
-          <strong className="text-white">AI systems</strong>.
+          I am an undergraduate at{" "}
+          <strong className="text-white">IIT Kanpur</strong> pursuing a B.S. in
+          Chemistry (expected 2028). I work across{" "}
+          <strong className="text-white">machine learning</strong>,{" "}
+          <strong className="text-white">optimization</strong>, and{" "}
+          <strong className="text-white">full-stack software</strong>.
           <br />
           <br />
-          My passion lies in designing efficient algorithms, working with
-          real-world data, and building scalable systems that deliver
-          impactful results.
+          As an AI/ML Intern at PolicyBazaar, I built XGBoost revenue
+          forecasts that reached 8.5% MAPE against a naive baseline. I also
+          lead a team of 40+ Secretaries as Manager of IIT Kanpur's Outreach
+          Cell, and my undergraduate project is a multi-van evacuation planner
+          for cyclone response.
         </p>
 
         {/* Highlighted Skills / Badges */}
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          {["Software Engineering", "Machine Learning", "AI Systems", "Data Analysis"].map((skill) => (
+          {["Machine Learning", "Reinforcement Learning", "Optimization", "Time-Series Forecasting", "Full-Stack Web", "Data Analysis"].map((skill) => (
             <span
               key={skill}
               className="px-4 py-2 rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white font-medium text-sm md:text-base shadow-lg"

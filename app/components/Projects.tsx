@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { SiReact, SiTailwindcss, SiPython } from "react-icons/si"; // example tech icons
+import { SiReact, SiNextdotjs, SiPython, SiPytorch, SiMongodb, SiTypescript, SiNodedotjs } from "react-icons/si";
 import { JSX } from "react";
 
 type Project = {
@@ -15,22 +15,34 @@ type Project = {
 export default function Projects() {
   const projects: Project[] = [
     {
-      title: "PulseSort",
-      desc: "Sorting algorithm visualizer with benchmarking",
+      title: "Dynamic Cyclone Evacuation Route Optimizer",
+      desc: "UGP at IIT Kanpur: a multi-van planner for 20,000 cells and ~250 shelters. Three-tier solver (MILP, RL beam search, greedy) with rolling-horizon replanning and a live ONNX-powered dashboard.",
       gradient: "bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500",
-      tech: [<SiReact key="react" />, <SiTailwindcss key="tailwind" />],
+      tech: [<SiPython key="python" />, <SiPytorch key="pytorch" />, <SiTypescript key="ts" />, <SiNextdotjs key="next" />],
     },
     {
-      title: "AI Data Analyzer",
-      desc: "Machine learning pipeline for financial data",
+      title: "PolicyBazaar Revenue Forecasting",
+      desc: "AI/ML internship: XGBoost monthly revenue forecasts for Car, Health and Two-Wheeler insurance, reaching 8.5% MAPE against a naive baseline, built on 50,000 rows of SQL-cleaned lead data.",
       gradient: "bg-gradient-to-r from-green-400 via-teal-500 to-cyan-500",
-      tech: [<SiPython key="python" />],
+      tech: [<SiPython key="python2" />, <SiReact key="react" />],
     },
     {
-      title: "AI Study Assistant",
-      desc: "LLM powered knowledge assistant",
+      title: "American Express Default Prediction",
+      desc: "Course project on a 5.5M-row credit-card dataset: neural network at 87.06% accuracy and 0.936 AUC, with a six-model comparison where tuned XGBoost reached 0.938 AUC.",
       gradient: "bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500",
-      tech: [<SiReact key="react2" />, <SiPython key="python2" />],
+      tech: [<SiPython key="python3" />],
+    },
+    {
+      title: "NEXA: Ticketing & Event Management",
+      desc: "Full-stack event ticketing on Vercel with Razorpay test-mode payments, OTP sign-in, QR check-in, and waitlist and capacity management to prevent overbooking.",
+      gradient: "bg-gradient-to-r from-sky-500 via-blue-500 to-indigo-600",
+      tech: [<SiNextdotjs key="next2" />, <SiNodedotjs key="node" />, <SiMongodb key="mongo" />],
+    },
+    {
+      title: "Invosync: Invoice & Billing App",
+      desc: "Full-stack invoicing in a pnpm monorepo with PDF invoices carrying embedded QR codes, emailed via Nodemailer, plus Google OAuth, CSV export and multi-currency support.",
+      gradient: "bg-gradient-to-r from-emerald-500 via-green-500 to-lime-500",
+      tech: [<SiNextdotjs key="next3" />, <SiNodedotjs key="node2" />, <SiMongodb key="mongo2" />],
     },
   ];
 

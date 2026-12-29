@@ -28,7 +28,7 @@ export default function Hero() {
           transition={{ delay: 0.5, duration: 1 }}
           className="mt-4 text-xl text-gray-200"
         >
-          Second Year Undergraduate, BS Chemistry — IIT Kanpur
+          B.S. Chemistry, IIT Kanpur · AI/ML Intern at PolicyBazaar
         </motion.p>
 
         <motion.p
@@ -37,11 +37,10 @@ export default function Hero() {
           transition={{ delay: 0.8, duration: 1 }}
           className="mt-6 text-gray-200"
         >
-          I build intelligent systems combining <br />
-          software engineering, machine learning, <br />
-          and data science. <br />
-          Currently exploring scalable AI systems and impactful applications. <br />
-          Open to <strong className="text-white">SDE, AI & ML opportunities</strong>.
+          I build data-driven systems that combine <br />
+          machine learning, optimization and full-stack engineering. <br />
+          Currently working on a cyclone evacuation planner for IIT Kanpur's UGP. <br />
+          Open to <strong className="text-white">SDE, AI & ML, and Data Science roles</strong>.
         </motion.p>
 
         <motion.a
