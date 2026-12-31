@@ -10,16 +10,12 @@ export async function POST(req: Request) {
       })
     }
 
-    if (!token) {
-      console.error("HF_TOKEN missing")
-      return Response.json({
-        reply: "⚠️ Server configuration error."
-      })
-    }
 
     const msg = message.toLowerCase().trim()
+    if (/email|e-mail|contact|mail id/.test(msg)) {
+      return Response.json({ reply: "Institute email: anushkan24@iitk.ac.in\n\nPersonal email: nimanushka@gmail.com\n\nLinkedIn: https://www.linkedin.com/in/anushka-nim-861378332" })
+    }
 
-    console.log("User message:", msg)
 
     /* -----------------------------
     INTENT DETECTION
@@ -151,6 +147,10 @@ export async function POST(req: Request) {
        TOOL 4: Project Explanation
     ------------------------------ */
 
+    if (!token) {
+      return Response.json({ reply: "The AI service is currently unavailable. Please explore the research and projects sections or contact Anushka directly." })
+    }
+
     if (intents.explain) {
       const explainPrompt = `
 Explain one of Anushka Nim's projects in a recruiter-friendly format.
@@ -176,7 +176,7 @@ Use this structure:
 You are the AI assistant for Anushka Nim.
 
 PROFILE
-B.S. Chemistry undergraduate at IIT Kanpur (expected 2028), working across:
+Undergraduate at IIT Kanpur (expected 2028), working across:
 - Machine Learning and Data Science
 - Optimization and Reinforcement Learning
 - Full-stack software engineering
