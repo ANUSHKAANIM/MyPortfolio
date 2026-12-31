@@ -1,6 +1,5 @@
 (()=>{"use strict";
 
-const img=document.getElementById('cutout');const fallback=document.querySelector('.portrait-full');function showOriginal(){img.hidden=true;fallback.hidden=false}img.addEventListener('error',showOriginal);if(img.complete&&!img.naturalWidth)showOriginal();
 document.querySelector('.theme').onclick=()=>{document.body.classList.toggle('night');document.querySelector('.theme').textContent=document.body.classList.contains('night')?'☀':'◐'};
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.project-row').forEach(p=>p.hidden=b.dataset.filter!=='all'&&p.dataset.category!==b.dataset.filter)});
 const detail=document.getElementById('detail'),title=document.getElementById('detail-title'),body=document.getElementById('detail-body');
